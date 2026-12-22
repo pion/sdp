@@ -474,6 +474,12 @@ func TestCodecsMatch_MiddleFalse_EncodingParamsMismatch(t *testing.T) {
 	assert.False(t, codecsMatch(expected, actual))
 }
 
+func TestEquivalentFmtp_IgnoresWhitespaceBeforeSorting(t *testing.T) {
+	assert.True(t, equivalentFmtp("minptime=10;useinbandfec=1", "minptime=10; useinbandfec=1"))
+	assert.True(t, equivalentFmtp("useinbandfec=1; minptime=10", "minptime=10;useinbandfec=1"))
+	assert.False(t, equivalentFmtp("minptime=10; useinbandfec=1", "minptime=20; useinbandfec=1"))
+}
+
 func TestGetCodecForPayloadType_Error_NotFound(t *testing.T) {
 	var sd SessionDescription
 	_, err := sd.GetCodecForPayloadType(42)
